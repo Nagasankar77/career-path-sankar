@@ -9,8 +9,7 @@ AI-powered career skill gap analysis, personalized study roadmap, curated course
    npm install
    ```
 
-2. **Configure environment variables**
-   Copy `.env.example` to `.env` and add your server-side Gemini API key (get one at [Google AI Studio](https://aistudio.google.com/apikey)):
+
    ```bash
    cp .env.example .env
    ```
