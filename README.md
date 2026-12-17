@@ -1,11 +1,51 @@
-<div align="center">
+# Career Path
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+AI-powered career skill gap analysis, personalized study roadmap, curated courses, and live job discovery built with React, TypeScript, Vite, Tailwind CSS, Express, Firebase Auth, and the Gemini API.
 
-  <h1>Built with AI Studio</h2>
+## Local Setup (VS Code)
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+1. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+2. **Configure environment variables**
+   Copy `.env.example` to `.env` and add your server-side Gemini API key (get one at [Google AI Studio](https://aistudio.google.com/apikey)):
+   ```bash
+   cp .env.example .env
+   ```
+   Set `GEMINI_API_KEY` in `.env` (kept server-side by `server.ts`, never exposed to the browser bundle).
 
-</div>
+3. **Start the development server**
+   ```bash
+   npm run dev
+   ```
+   Opens on `http://localhost:3000`.
+
+4. **Type-check & build for production**
+   ```bash
+   npm run lint
+   npm run build
+   ```
+
+## Project Structure
+
+```text
+├── server.ts                       # Express API proxy (/api/*) + Vite dev middleware
+├── src/
+│   ├── App.tsx                     # Root router between LandingPage & OnboardingFlow
+│   ├── components/
+│   │   ├── landing/                # LandingPage.tsx, LoginModal.tsx
+│   │   ├── onboarding/             # OnboardingFlow.tsx, ProfileSetup.tsx, TargetJobSelector.tsx
+│   │   ├── dashboard/              # CareerPathDashboard.tsx, SkillGapView.tsx,
+│   │   │                           # PersonalizedRoadmap.tsx, RecommendedCourses.tsx,
+│   │   │                           # RelevantJobs.tsx, AnalysisProgress.tsx
+│   │   ├── profile/                # MyProfileDashboard.tsx (standalone user profile)
+│   │   ├── layout/                 # Navbar.tsx, WorkspaceShell.tsx
+│   │   └── ui/                     # sparkles.tsx
+│   ├── data/                       # jobRoles.ts, trustedPlatforms.ts, careerCatalog.ts
+│   ├── services/                   # geminiService.ts, firebase.ts
+│   ├── types/                      # career.ts, mammoth-browser.d.ts
+│   └── utils/                      # fileParser.ts, storage.ts
+└── .env.example                    # Environment variable template
+```

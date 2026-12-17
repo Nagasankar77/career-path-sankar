@@ -1,0 +1,6 @@
+{
+  "name": "Motion & Particles Workspace",
+  "description": "Interactive React workspace configured with Framer Motion, tsParticles, and Tailwind utilities.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
